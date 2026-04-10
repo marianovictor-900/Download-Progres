@@ -1,0 +1,79 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins',sans-serif;
+}
+
+body{
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #E3F2FD;
+}
+
+/* esconder checkbox */
+#btn{
+  display: none;
+}
+
+.button{
+  position: relative;
+  height: 95px;
+  width: 360px;
+  background: #7D2AE8;
+  border-radius: 55px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+/* estado ativo */
+#btn:checked + .button{
+  height: 20px;
+  width: 500px;
+}
+
+/* barra de progresso */
+.button::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  height: 100%;
+  width: 100%;
+  background: #5b13b9;
+  border-radius: 55px;
+}
+
+/* animação */
+#btn:checked + .button::before{
+  animation: load 6s forwards;
+}
+
+@keyframes load{
+  100%{
+    left: 0;
+  }
+}
+
+/* conteúdo */
+.content{
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+/* esconder texto quando ativa */
+#btn:checked + .button .content{
+  transform: translateY(60px);
+}
+
+.content i,
+.content span{
+  color: #fff;
+  font-size: 30px;
+}
